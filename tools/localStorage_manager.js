@@ -1,0 +1,3 @@
+function saveToLocalStorage(){}
+
+function loadFromLocalStorage(){}

@@ -1,4 +1,3 @@
-
 // --- LÓGICA DE PROGRAMACIÓN Y CÁLCULO GANTT ---
 
 function parseFecha(stringFecha) {
@@ -61,7 +60,7 @@ function scrollASemana(row) {
 }
 
 function updateTable() {
-    const table = document.querySelector("table");
+    const table = document.querySelector("#table-v1");
     if (!table) return;
 
     const rows = table.querySelectorAll("tbody tr");
@@ -151,6 +150,7 @@ function agregarColumna(tabla, textoCabecera = "Nueva Col") {
     if (cabecera) {
         const nuevaCeldaTh = document.createElement('th');
         nuevaCeldaTh.textContent = textoCabecera;
+        nuevaCeldaTh.classList.add("timeline-col");
         cabecera.appendChild(nuevaCeldaTh);
     }
 
@@ -158,6 +158,7 @@ function agregarColumna(tabla, textoCabecera = "Nueva Col") {
     filasCuerpo.forEach(fila => {
         const nuevaCeldaTd = fila.insertCell(-1);
         nuevaCeldaTd.textContent = "";
+        nuevaCeldaTd.classList.add("timeline-col");
         nuevaCeldaTd.contentEditable = "true";
     });
 
@@ -188,14 +189,14 @@ function agregarFila(tabla) {
 }
 
 function onAddRowClick() {
-    var table = document.querySelector("table");
+    var table = document.querySelector("#table-v1");
     agregarFila(table);
 }
 
 // --- GESTIÓN DE LOCALSTORAGE ---
 
 function saveTable() {
-    const table = document.querySelector("table");
+    const table = document.querySelector("#table-v1");
     if (!table) return;
 
     const headers = [];
@@ -221,7 +222,7 @@ function loadTable() {
     if (!savedState) return false;
 
     const { headers, rowsData } = JSON.parse(savedState);
-    const table = document.querySelector("table");
+    const table = document.querySelector("#table-v1");
     const theadRow = table.querySelector("thead tr");
     const tbody = table.querySelector("tbody");
 
@@ -248,7 +249,7 @@ function loadTable() {
 }
 
 function initTable() {
-    var table = document.querySelector("table");
+    var table = document.querySelector("#table-v1");
 
     if (!loadTable()) {
         // Inicializa las 52 semanas del año reglamentarias
