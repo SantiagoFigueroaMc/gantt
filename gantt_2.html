@@ -10,23 +10,27 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
-    <!-- Components -->
+    
+    <!-- Frappe Gantt -->
+    <script src="./frappe-gantt/frappe-gantt.umd.js"></script>
+    <link rel="stylesheet" href="./frappe-gantt/frappe-gantt.css" />
+
+        <!-- Components -->
     <script type="module" src="components/file-upload-dialog.js"></script>
     <script type="module" src="components/toggle-input.js"></script>
 
     <!-- Component styles -->
     <link rel="stylesheet" href="table.css">
 
-    <!-- Frappe Gantt -->
-    <script src="frappe-gantt.umd.js"></script>
-    <link rel="stylesheet" href="frappe-gantt.css" />
 </head>
 
 <body>
     <div class="actions-container">
-        <button id="add-row">Agregar fila</button>
-        <!-- Botón opcional por si quieres limpieza manual -->
-        <button id="clear-storage" style="background-color: #ff4d4d; color: white;">Borrar datos</button>
+        <div>    
+            <button id="add-row">Agregar fila</button>
+            <!-- Botón opcional por si quieres limpieza manual -->
+            <button id="clear-storage" style="background-color: #ff4d4d; color: white;">Borrar datos</button>
+        </div>
         <file-upload-dialog id="uploader"></file-upload-dialog>
     </div>
     <div class="quick-settings-container">

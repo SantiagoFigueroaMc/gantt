@@ -969,7 +969,7 @@
         popup_on: "click",
         readonly_progress: !1,
         readonly_dates: !1,
-        readonly: !1,
+        readonly: !0,
         hover_on_date: !1,
         fixed_duration: !1,
         scroll_to: "today",
@@ -1278,6 +1278,7 @@
             this.$upper_header.prepend(this.$side_header),
             this.options.view_mode_select) {
                 const t = document.createElement("select");
+                t.name = "view-mode-select";
                 t.classList.add("viewmode-select");
                 const e = document.createElement("option");
                 e.selected = !0,

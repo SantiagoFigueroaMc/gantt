@@ -3,7 +3,14 @@ import { GanttFileParser } from "./tools/data_import.js";
 
 let ganttTasks = [];
 let gantt = new window.Gantt("#frappe-gantt",[],{
-  columns: [{ type: "name", width: 250, text: "Tasks" }],
+  readonly: false,
+  view_mode_select: true,
+  bar_height: 15,
+  padding: 14,
+  infinite_padding: false,
+  is_tree: true,
+  task_add_icon_position: ['after'],
+  allow_dependency_creation: true,
 });
 
 const parser = new GanttFileParser();
@@ -22,4 +29,3 @@ uploadDialog.addEventListener("file-submitted", async (event) => {
     }
 });
 
-// Use .refresh to update the chart

@@ -11,11 +11,12 @@
  * - dd-MM-yy, dd/MM/yy
  * 
  * Expected Columns
- * - name: Task name, required, unique
+ * - id: Task id, required, unique
+ * - name: Task name, required
  * - start: Start date, nullable
  * - end: End date, nullable
  * - owner: Worker name, nullable
- * - starts_after: Previous task name, nullable
+ * - dependencies: Previous task name, nullable
  * - parent: Parent task name, nullable
  * - progress: Float number between 0 and 1 to represent task completition, nullable
  */
@@ -109,12 +110,11 @@ export class GanttFileParser {
    */
   #normalizeData(rawData) {
     const normalizedTasks = [];
-    const seenNames = new Set();
+    const seenIds = new Set();
 
     for (const item of rawData) {
-      const name = item.name 
-        ? `${String(item.name).trim()}${item.parent?` (${String(item.parent)})`:""}`
-        : null;
+      const id = item.id;
+      const name = item.name ? String(item.name).trim() : null;
 
       // Validación 1: El nombre es requerido
       if (!name) {
@@ -123,20 +123,23 @@ export class GanttFileParser {
       }
 
       // Validación 2: El nombre debe ser único
-      if (seenNames.has(name)) {
-        throw new Error(`Error de validación: El nombre de la tarea "${name}" está duplicado.`);
+      if (seenIds.has(id)) {
+        throw new Error(`Error de validación: El id de la tarea "${name}" está duplicado.`);
       }
-      seenNames.add(name);
+      seenIds.add(id);
 
       normalizedTasks.push({
-        id: this.#generateUuid(item),
+        id: item.id,
         name: name,
         start: this.#parseDate(item.start),
         end: this.#parseDate(item.end),
         owner: item.owner ? String(item.owner).trim() : null,
-        starts_after: item.starts_after ? String(item.starts_after).trim() : null,
+        dependencies: item.dependencies ? String(item.dependencies).trim() : null,
         parent: item.parent ? String(item.parent).trim() : null,
-        progress: item.progress ? Number(item.progress.replace(",",".")) : null,
+        progress: item.progress ? Number(item.progress.replace(",","."))*100 : null,
+        dependencies: item.dependencies ? String(item.dependencies).trim() : null,
+        is_group: item.is_group ? Boolean(item.is_group) : false,
+        parent: item.parent ? String(item.parent).trim() : null,
       });
     }
 
@@ -189,9 +192,9 @@ export class GanttFileParser {
   }
 
   #generateUuid(obj) {
-    const {name, start, end, parent, owner, starts_after} = obj;
+    const {name, start, end, parent, owner, dependencies} = obj;
 
-    const raw_string = `${name}-${start}-${end}-${parent}-${owner}-${starts_after}`;
+    const raw_string = `${name}-${start}-${end}-${parent}-${owner}-${dependencies}`;
 
     let hash = 2166136261;
     for (let i = 0; i<raw_string.length; i++) {
