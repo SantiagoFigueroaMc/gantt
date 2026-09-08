@@ -139,9 +139,77 @@ function createGantt() {
   const chartContainer = document.getElementById('frappe-gantt');
   if (!chartContainer) return;
 
+  const viewModes = [
+    {
+      name: 'Día',
+      step: '1d',
+      padding: '7d',
+      date_format: 'YYYY-MM-DD',
+      lower_text: (date, previous) => (!previous || date.getDate() !== previous.getDate()) ? String(date.getDate()) : '',
+      upper_text: (date, previous) => (!previous || date.getMonth() !== previous.getMonth()) ? date.toLocaleDateString('es-ES', { month: 'short' }) : '',
+      thick_line: (date) => date.getDay() === 1,
+      column_width: 45,
+    },
+    {
+      name: 'Semana',
+      step: '7d',
+      padding: '1m',
+      date_format: 'YYYY-MM-DD',
+      column_width: 140,
+      lower_text: (date, previous) => {
+        const start = new Date(date);
+        const end = new Date(date);
+        end.setDate(start.getDate() + 6);
+        const sameMonth = start.getMonth() === end.getMonth();
+        if (!previous || start.getMonth() !== previous.getMonth()) {
+          return start.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+        }
+        return sameMonth ? String(start.getDate()) : `${start.getDate()} ${start.toLocaleDateString('es-ES', { month: 'short' })}`;
+      },
+      upper_text: (date, previous) => (!previous || date.getMonth() !== previous.getMonth()) ? date.toLocaleDateString('es-ES', { month: 'long' }) : '',
+    },
+    {
+      name: 'Mes',
+      step: '1m',
+      padding: '2m',
+      date_format: 'YYYY-MM',
+      column_width: 120,
+      lower_text: (date) => date.toLocaleDateString('es-ES', { month: 'long' }),
+      upper_text: (date, previous) => (!previous || date.getFullYear() !== previous.getFullYear()) ? String(date.getFullYear()) : '',
+    },
+    {
+      name: 'Trimestre',
+      step: '3m',
+      padding: '3m',
+      date_format: 'YYYY-MM',
+      column_width: 120,
+      lower_text: (date) => date.toLocaleDateString('es-ES', { month: 'short' }),
+      upper_text: (date, previous) => (!previous || date.getFullYear() !== previous.getFullYear()) ? String(date.getFullYear()) : '',
+    },
+    {
+      name: 'Semestre',
+      step: '6m',
+      padding: '6m',
+      date_format: 'YYYY-MM',
+      column_width: 140,
+      lower_text: (date) => date.toLocaleDateString('es-ES', { month: 'short' }),
+      upper_text: (date, previous) => (!previous || date.getFullYear() !== previous.getFullYear()) ? String(date.getFullYear()) : '',
+    },
+    {
+      name: 'Año',
+      step: '1y',
+      padding: '2y',
+      date_format: 'YYYY',
+      column_width: 120,
+      lower_text: (date) => String(date.getFullYear()),
+      upper_text: (date, previous) => (!previous || date.getFullYear() !== previous.getFullYear()) ? String(date.getFullYear()) : '',
+    },
+  ];
+
   state.gantt = new window.Gantt(chartContainer, state.tasks.map(toFrappeTask), {
-    view_mode: 'Day',
-    view_modes: ['Quarter Day', 'Half Day', 'Day', 'Week', 'Month'],
+    view_mode: 'Mes',
+    view_modes: viewModes,
+    view_mode_select: true,
     language: 'es',
     readonly: false,
     bar_height: 18,
