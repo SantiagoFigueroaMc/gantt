@@ -5,66 +5,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gantt</title>
-
-    <link rel="stylesheet" href="theme.css">
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="gantt.css">
-    <link rel="stylesheet" href="file-dropzone.css">
-
+    <link rel="stylesheet" href="gantt_2.css">
     <script src="load_sw.js"></script>
-
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
+
+    <!-- Frappe Gantt -->
+    <script src="./frappe-gantt/frappe-gantt.umd.js"></script>
+    <link rel="stylesheet" href="./frappe-gantt/frappe-gantt.css" />
+
+    <!-- Components -->
+    <script type="module" src="components/file-upload-dialog.js"></script>
+    <script type="module" src="components/toggle-input.js"></script>
+
+    <!-- Component styles -->
+    <link rel="stylesheet" href="table.css">
+
 </head>
 
 <body>
-    <div class="gantt-container">
-        <!-- Columna estática para los nombres de las tareas (Izquierda) -->
-        <div class="gantt-tasks" id="ganttTasks">
+    <main class="app-shell">
+        <header class="toolbar actions-container">
+            <div class="toolbar-group">
+                <button id="add-row" type="button">Agregar fila</button>
+                <button id="clear-storage" class="button-danger" type="button">Borrar datos</button>
+            </div>
+            <div class="toolbar-group toolbar-actions">
+                <file-upload-dialog id="uploader"></file-upload-dialog>
+            </div>
+        </header>
 
-        </div>
+        <section class="settings-panel quick-settings-container">
+            <toggle-input id="toggle-timeline" checked>Timeline</toggle-input>
+        </section>
 
-        <!-- Área con scroll para la línea de tiempo gráfica (Derecha) -->
-        <div class="gantt-timeline" id="ganttTimeline">
-            <div class="gantt-timeline-header" id="timelineHeader"></div>
-            <div class="gantt-timeline-body" id="timelineBody"></div>
-        </div>
-    </div>
+        <section class="gantt-card">
+            <div id="frappe-gantt"></div>
+        </section>
 
-    <div class="file-dropzone hidden">
-        <h2>Carga un archivo json</h2>
-        <input type="file" name="gantt-file" id="gantt-file" accept="json">
-        <p>o agrega tareas en la tabla de abajo</p>
-    </div>
+        <section class="table-shell table-container">
+            <table id="table-v1">
+                <thead>
+                    <tr>
+                        <td>Nombre</td>
+                        <td>Proyecto</td>
+                        <td>Inicio</td>
+                        <td>Duración</td>
+                        <td>Fin</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
 
-    <div style="padding: 5px;"></div>
-
-    <header>
-        <button onclick="toggleEdit()">Editar</button>
-        <button onclick="copyToClipboard()">Copiar</button>
-        <button onclick="donwloadJson()">Descargar JSON</button>
-    </header>
-    <table>
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Topic</th>
-                <th>Start date</th>
-                <th>Duration (days)</th>
-                <th>End date</th>
-                <th>Starts after (Predecessor Id)</th>
-            </tr>
-            <tr>
-                <th></th>
-                <th><input name="filter" type="search" oninput="onFilterChange(event)"></th>
-                <th colspan="4"></th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-
-    <script type="module" src="js/main.js"></script>
+    <script src="gantt_2.js" type="module"></script>
 </body>
 
 </html>

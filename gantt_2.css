@@ -1,114 +1,159 @@
-/* --- VARIABLES GLOBALES --- */
+/* --- Variables globales --- */
 :root {
     --primary-color: #2563eb;
     --primary-hover: #1d4ed8;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
     --bg-main: #f8fafc;
+    --panel-bg: #ffffff;
     --border-color: #cbd5e1;
     --text-main: #1e293b;
     --text-muted: #64748b;
     --gantt-bar-color: #3b82f6;
     --gantt-dot-color: #ef4444;
     --sticky-col-width: 120px;
+    --shadow-soft: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
-/* --- ESTILOS GENERALES Y FUENTE --- */
+/* --- Base de la aplicación --- */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: var(--bg-main);
+    margin: 0;
+    padding: 24px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-main);
     color: var(--text-main);
-    margin: 24px;
 }
 
-/* --- BOTONES Y CONTENEDOR DE ACCIONES --- */
-.actions-container {
+button,
+input {
+    font: inherit;
+}
+
+.app-shell {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* --- Barra de acciones --- */
+.actions-container,
+.toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #ffffff;
-    padding: 16px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    margin-bottom: 20px;
     gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--panel-bg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    margin-bottom: 16px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
-.actions-container > div {
-    display: flex;
-    gap: 8px;
-}
-
 button {
-    background-color: var(--primary-color);
-    color: white;
     border: none;
+    border-radius: 8px;
     padding: 8px 16px;
     font-size: 14px;
-    font-weight: 500;
-    border-radius: 6px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+    background: var(--primary-color);
+    color: #fff;
+    transition: background 0.2s ease, transform 0.15s ease;
 }
 
 button:hover {
-    background-color: var(--primary-hover);
+    background: var(--primary-hover);
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: translateY(1px);
 }
 
-input[type="text"] {
-    border: 1px solid var(--border-color);
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
+.button-danger {
+    background: var(--danger-color);
 }
 
-input[type="text"]:focus {
-    border-color: var(--primary-color);
+.button-danger:hover {
+    background: var(--danger-hover);
 }
 
-/* --- CONTENEDOR DE TABLA (SCROLL) --- */
+/* --- Configuración rápida --- */
+.quick-settings-container,
+.settings-panel {
+    padding: 8px 0 12px;
+}
+
+/* --- Card del Gantt --- */
+.gantt-card {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: var(--shadow-card);
+    padding: 8px;
+    overflow: hidden;
+}
+
+#frappe-gantt {
+    min-height: 320px;
+}
+
+/* --- Tabla --- */
 .table-container {
     width: 100%;
     overflow-x: auto;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
-    border: 1px solid var(--border-color);
+    background: var(--panel-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    margin-top: 16px;
 }
 
-/* --- ESTRUCTURA DE LA TABLA --- */
+.table-wrapper,
+.table-shell {
+    width: 100%;
+}
+
 table {
-    table-layout: fixed;
     width: max-content;
     min-width: 100%;
-    border-collapse: separate; 
+    border-collapse: separate;
     border-spacing: 0;
     font-size: 14px;
+    table-layout: fixed;
 }
 
-th, td {
+th,
+td {
     padding: 10px 12px;
-    background-color: #ffffff; 
+    background: #fff;
     border-right: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
     box-sizing: border-box;
     text-align: left;
 }
 
-/* --- ESTILOS DE ENCABEZADO --- */
-thead td, thead th {
-    background-color: #f1f5f9;
+thead td,
+thead th {
+    background: #f1f5f9;
     color: var(--text-main);
-    font-weight: 600;
+    font-weight: 700;
     border-bottom: 2px solid var(--border-color);
 }
 
-/* --- REGLAS STICKY PARA LAS 4 COLUMNAS FIJAS --- */
+/* --- Columnas fijas para sticky --- */
 thead td:nth-child(-n+4),
 thead th:nth-child(-n+4),
 tbody td:nth-child(-n+4) {
@@ -117,34 +162,37 @@ tbody td:nth-child(-n+4) {
     z-index: 2;
 }
 
-/* Posicionamiento acumulado exacto */
-thead td:nth-child(1), thead th:nth-child(1), tbody td:nth-child(1) { left: 0px; }
-thead td:nth-child(2), thead th:nth-child(2), tbody td:nth-child(2) { left: calc(var(--sticky-col-width) * 1); }
-thead td:nth-child(3), thead th:nth-child(3), tbody td:nth-child(3) { left: calc(var(--sticky-col-width) * 2); }
-thead td:nth-child(4), thead th:nth-child(4), tbody td:nth-child(4) { left: calc(var(--sticky-col-width) * 3); }
+thead td:nth-child(1),
+thead th:nth-child(1),
+tbody td:nth-child(1) { left: 0; }
+thead td:nth-child(2),
+thead th:nth-child(2),
+tbody td:nth-child(2) { left: calc(var(--sticky-col-width) * 1); }
+thead td:nth-child(3),
+thead th:nth-child(3),
+tbody td:nth-child(3) { left: calc(var(--sticky-col-width) * 2); }
+thead td:nth-child(4),
+thead th:nth-child(4),
+tbody td:nth-child(4) { left: calc(var(--sticky-col-width) * 3); }
 
-/* Fondo alterno para las celdas fijas del cuerpo */
 tbody td:nth-child(-n+4) {
-    background-color: #f8fafc;
+    background: #f8fafc;
     font-weight: 500;
 }
 
-/* Dar prioridad de capa a la fila superior de cabecera fija */
-thead td:nth-child(-n+4), thead th:nth-child(-n+4) {
+thead td:nth-child(-n+4),
+thead th:nth-child(-n+4) {
     z-index: 3;
-    background-color: #e2e8f0;
+    background: #e2e8f0;
 }
 
-/* --- REGLAS PARA COLUMNAS MÓVILES (SEMANAS) --- */
-thead th:nth-child(n+5), 
+thead th:nth-child(n+5),
 tbody td:nth-child(n+5) {
-    width: 100px; 
+    width: 100px;
     text-align: center;
 }
 
-/* --- EFECTOS VISUALES Y DETALLES --- */
-
-/* Sombra de separación en la cuarta columna al scrollear */
+/* --- Separador visual de la cuarta columna sticky --- */
 thead td:nth-child(4)::after,
 thead th:nth-child(4)::after,
 tbody td:nth-child(4)::after {
@@ -154,50 +202,45 @@ tbody td:nth-child(4)::after {
     right: -6px;
     bottom: 0;
     width: 6px;
-    background: linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0));
+    background: linear-gradient(to right, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0));
     pointer-events: none;
 }
 
-/* Efecto hover suave en las filas */
 tbody tr:hover td {
-    background-color: #f1f5f9;
+    background: #f1f5f9;
 }
+
 tbody tr:hover td:nth-child(-n+4) {
-    background-color: #f1f5f9; 
+    background: #f1f5f9;
 }
 
-/* --- ELIMINACIÓN DE EFECTOS VISUALES DE EDICIÓN --- */
 td[contenteditable="true"]:focus {
-    outline: none; /* Quita el borde azul o negro nativo del navegador */
-    box-shadow: none; /* Elimina sombras extra */
+    outline: none;
+    box-shadow: none;
 }
 
-/* --- ELEMENTOS DEL GRÁFICO GANTT --- */
-
-/* Estilo para la barra de duración (Semanas completas) */
+/* --- Estado visual del Gantt --- */
 td.gantt-bar {
-    background-color: var(--gantt-bar-color) !important;
-    color: white;
+    background: var(--gantt-bar-color) !important;
+    color: #fff;
     position: relative;
 }
 
-/* Efecto visual de continuidad entre bloques Gantt */
 td.gantt-bar::before {
     content: "";
     position: absolute;
     inset: 4px -1px 4px -1px;
-    background-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-radius: 2px;
 }
 
-/* Estilo para el punto único (Solo fecha de inicio) */
 .gantt-dot {
     color: var(--gantt-dot-color);
     font-size: 24px;
     line-height: 0;
     display: inline-block;
     vertical-align: middle;
-    animation: popIn 0.3s ease-out;
+    animation: popIn 0.25s ease-out;
 }
 
 @keyframes popIn {
@@ -205,6 +248,6 @@ td.gantt-bar::before {
     100% { transform: scale(1); }
 }
 
-.quick-settings-container {
-    padding: 8px;
+.hidden {
+    display: none !important;
 }

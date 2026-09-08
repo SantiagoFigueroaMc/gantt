@@ -1,24 +1,16 @@
-const CACHE_NAME = 'v1-mi-sitio-offline';
+const CACHE_NAME = 'gantt-app-v2';
 const ASSETS = [
   '/',
-  'file-dropzone.css',
-  'gantt_2.css',
-  'gantt_2.html',
-  'gantt_2.js',
-  'gantt.css',
   'index.html',
-  'style.css',
-  'theme.css',
-  'theme.js',
-  'js/clipboard.js',
-  'js/dates.js',
-  'js/file.js',
-  'js/gantt.js',
-  'js/main.js',
-  'js/observable.js',
-  'js/state.js',
-  'js/storage.js',
-  'js/table.js',
+  'gantt_2.css',
+  'gantt_2.js',
+  'table.css',
+  'manifest.json',
+  'load_sw.js',
+  'components/file-upload-dialog.js',
+  'components/toggle-input.js',
+  'frappe-gantt/frappe-gantt.css',
+  'frappe-gantt/frappe-gantt.umd.js',
 ];
 
 // Instalación: Cachear archivos
@@ -38,12 +30,25 @@ self.addEventListener('install', (e) => {
   );
 });
 
-
-// Fetch: Servir desde caché o ir a la red
 self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then((response) => {
-      return response || fetch(e.request);
-    })
+    fetch(e.request)
+      .then((networkResponse) => {
+        // Opcional: Si la petición a la red es exitosa, actualiza la caché
+        return caches.open(CACHE_NAME).then((cache) => {
+          cache.put(e.request, networkResponse.clone());
+          return networkResponse;
+        });
+      })
+      .catch(() => {
+        // Si hay un fallo de red o estamos offline, busca en la caché
+        return caches.match(e.request).then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          // Puedes lanzar un error o retornar una página de respaldo si tampoco hay caché
+          throw new Error('Sin conexión ni recurso en caché');
+        });
+      })
   );
 });
