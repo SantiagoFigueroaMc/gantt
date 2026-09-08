@@ -22,12 +22,26 @@ function formatDate(date) {
   return `${year}-${month}-${day}`;
 }
 
+function localDateFromISO(value) {
+  const trimmed = String(value).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const parsed = new Date(trimmed);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+    return null;
+  }
+
+  const [year, month, day] = trimmed.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
 function parseDate(value) {
   if (!value) return null;
   const trimmed = String(value).trim();
   if (!trimmed) return null;
-  const date = new Date(trimmed);
-  return Number.isNaN(date.getTime()) ? null : formatDate(date);
+  const date = localDateFromISO(trimmed);
+  return date && !Number.isNaN(date.getTime()) ? formatDate(date) : null;
 }
 
 function addDays(dateString, days) {
@@ -136,6 +150,9 @@ function createGantt() {
     task_add_icon_position: ['after'],
     allow_dependency_creation: true,
     date_format: 'YYYY-MM-DD',
+    infinite_padding: false,
+    scroll_to: 'start',
+    today_button: false,
   });
 }
 
